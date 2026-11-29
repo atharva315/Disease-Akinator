@@ -20,7 +20,7 @@ Follow the [README local setup](../README.md#run-locally):
 1. Install Python 3.13.x, Git, and Git LFS.
 2. Clone the repository and run `git lfs pull`.
 3. Create a virtual environment and install `requirements.txt`.
-4. Configure local database credentials using `.env` or `.streamlit/secrets.toml`.
+4. Configure credentials for direct Streamlit execution using `.streamlit/secrets.toml` (`[postgres].url`, `[mongodb].uri`, and optional `[mongodb].database`) or export the supported `DISEASE_AKINATOR_*` environment variables in the shell before launching the app. The application does not automatically load a plain `.env` file.
 5. Apply `database/schema.sql` to a development PostgreSQL database and configure a development MongoDB Atlas database if the Doctor Portal is required.
 6. Run `verify_environment.py` and `verify_model_assets.py`.
 7. Start Streamlit with `python -m streamlit run app.py`.
