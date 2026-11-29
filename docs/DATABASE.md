@@ -25,7 +25,7 @@ The database modules first read environment variables and fall back to Streamlit
 | `DISEASE_AKINATOR_MONGODB_URI` | `[mongodb].uri` | Yes for Doctor Portal |
 | `DISEASE_AKINATOR_MONGODB_DATABASE` | `[mongodb].database` | Optional; defaults to `disease_akinator` |
 
-A local `.env.example` is provided. Copy it to `.env` and replace the placeholders for a local environment. The populated `.env` and `.streamlit/secrets.toml` files must not be committed.
+A placeholder `.env.example` is provided for Docker-based local runs. Copy it to `.env`, replace the placeholders, and pass it explicitly with Docker's `--env-file .env` option. The application does **not** automatically load `.env` when launched directly with Streamlit. For direct `python -m streamlit run app.py` development, either export the supported environment variables in the shell before starting Streamlit or use `.streamlit/secrets.toml` with the keys shown in the table above. Never commit a populated `.env` or `.streamlit/secrets.toml` file.
 
 Production values are stored in AWS Systems Manager Parameter Store as a SecureString at `/disease-akinator/production/container-env`. Jenkins retrieves the parameter with decryption and passes it to the container at runtime. Never copy the actual values into documentation or logs.
 
